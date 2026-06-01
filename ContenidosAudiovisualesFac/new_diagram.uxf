@@ -1,0 +1,456 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<diagram program="umlet" version="15.1.0">
+  <zoom_level>10</zoom_level>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>400</x>
+      <y>380</y>
+      <w>270</w>
+      <h>240</h>
+    </coordinates>
+    <panel_attributes>/uni1a::ContenidoAudiovisual/
+--
+-contador = 0: int
+-titulo: String
+-duracionEnMinutos: int
+-genero: String
+-id: int
+--
++ContenidoAudiovisual(String titulo, int duracionEnMinutos, String genero): ctor
++getTitulo(): String
++getDuracionEnMinutos(): int
++getGenero(): String
++getId(): int
+#mostrarDatosBasicos(): void
++mostrarDetalles(): void
+--
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>710</x>
+      <y>630</y>
+      <w>230</w>
+      <h>190</h>
+    </coordinates>
+    <panel_attributes>uni1a::Documental
+--
+-tema: String
+-investigador: Investigador
+--
++Documental(String titulo, int duracionEnMinutos, String genero, String tema, Investigador investigador): ctor
++getInvestigador(): Investigador
++setInvestigador(Investigador investigador): void
++getTema(): String
++setTema(String tema): void
++mostrarDetalles(): void
+-mostrarInvestigador(): void
+--
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>740</x>
+      <y>30</y>
+      <w>380</w>
+      <h>180</h>
+    </coordinates>
+    <panel_attributes>controller::ControladorContenido
+--
+-vista: VistaContenido
+-contenidos = new ArrayList(): List&lt;ContenidoAudiovisual&gt;
+--
++ControladorContenido(VistaContenido vista): ctor
+-cargarDatos(): void
++iniciar(): void
+-mostrarContenidos(): void
+-guardarDatos(): void
+--
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>140</x>
+      <y>630</y>
+      <w>230</w>
+      <h>160</h>
+    </coordinates>
+    <panel_attributes>uni1a::Pelicula
+--
+-estudio: String
+-actores = new ArrayList(): List&lt;Actor&gt;
+--
++Pelicula(String titulo, int duracionEnMinutos, String genero, String estudio): ctor
++getEstudio(): String
++agregarActor(Actor actor): void
++mostrarDetalles(): void
+-mostrarActores(): void
+--
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>400</x>
+      <y>650</y>
+      <w>240</w>
+      <h>170</h>
+    </coordinates>
+    <panel_attributes>uni1a::SerieDeTV
+--
+-numeroTemporadas: int
+-temporadas = new ArrayList(): List&lt;Temporada&gt;
+--
++SerieDeTV(String titulo, int duracionEnMinutos, String genero, int numeroTemporadas): ctor
++getNumeroTemporadas(): int
++agregarTemporada(Temporada temporada): void
++mostrarDetalles(): void
+-mostrarTemporadas(): void
+--
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>130</x>
+      <y>820</y>
+      <w>220</w>
+      <h>160</h>
+    </coordinates>
+    <panel_attributes>uni1a::Actor
+--
+-nombre: String
+-edad: int
+--
++Actor(String nombre, int edad): ctor
++getNombre(): String
++getEdad(): int
++mostrarActor(): void
+--
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>710</x>
+      <y>840</y>
+      <w>220</w>
+      <h>150</h>
+    </coordinates>
+    <panel_attributes>uni1a::Investigador
+--
+-nombre: String
+-especialidad: String
+--
++Investigador(String nombre, String especialidad): ctor
++getNombre(): String
++getEspecialidad(): String
++mostrarInvestigador(): void
+--
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>410</x>
+      <y>840</y>
+      <w>240</w>
+      <h>160</h>
+    </coordinates>
+    <panel_attributes>uni1a::Temporada
+--
+-numero: int
+-episodios: int
+--
++Temporada(int numero, int episodios): ctor
++getNumero(): int
++getEpisodios(): int
++mostrarTemporada(): void
+--
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>690</x>
+      <y>380</y>
+      <w>210</w>
+      <h>120</h>
+    </coordinates>
+    <panel_attributes>view::VistaContenido
+--
+-scanner = new Scanner(System.in): Scanner
+--
++mostrarMenu(): void
++leerOpcion(): int
++mostrarMensaje(String mensaje): void
+--
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>920</x>
+      <y>370</y>
+      <w>220</w>
+      <h>90</h>
+    </coordinates>
+    <panel_attributes>persistence::ArchivoDocumental
+--
+--
++leerDocumentales(String archivo): List&lt;Documental&gt;
++guardarDocumentales(String archivo, List&lt;Documental&gt; documentales): void
+--
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>2220</x>
+      <y>340</y>
+      <w>180</w>
+      <h>90</h>
+    </coordinates>
+    <panel_attributes>persistence::ArchivoPelicula
+--
+--
++leerPeliculas(String archivo): List&lt;Pelicula&gt;
++guardarPeliculas(String archivo, List&lt;Pelicula&gt; peliculas): void
+--
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1460</x>
+      <y>340</y>
+      <w>190</w>
+      <h>90</h>
+    </coordinates>
+    <panel_attributes>persistence::ArchivoSerieTV
+--
+--
++leerSeries(String archivo): List&lt;SerieDeTV&gt;
++guardarSeries(String archivo, List&lt;SerieDeTV&gt; series): void
+--
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1160</x>
+      <y>370</y>
+      <w>180</w>
+      <h>80</h>
+    </coordinates>
+    <panel_attributes>persistence::ArchivoActor
+--
+--
++cargarActores(String archivo, List&lt;Pelicula&gt; peliculas): void
+--
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1970</x>
+      <y>340</y>
+      <w>230</w>
+      <h>70</h>
+    </coordinates>
+    <panel_attributes>persistence::ArchivoInvestigador
+--
+--
++cargarInvestigadores(String archivo, List&lt;Documental&gt; documentales): void
+--
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1680</x>
+      <y>340</y>
+      <w>270</w>
+      <h>70</h>
+    </coordinates>
+    <panel_attributes>persistence::ArchivoTemporada
+--
+--
++cargarTemporadas(String archivo, List&lt;SerieDeTV&gt; series): void
+--
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>660</x>
+      <y>590</y>
+      <w>180</w>
+      <h>60</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;160.0;10.0;160.0;40.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>510</x>
+      <y>610</y>
+      <w>30</w>
+      <h>60</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;40.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>240</x>
+      <y>590</y>
+      <w>180</w>
+      <h>60</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>160.0;10.0;10.0;10.0;10.0;40.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>820</x>
+      <y>810</y>
+      <w>30</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;30.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>510</x>
+      <y>810</y>
+      <w>30</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;30.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>230</x>
+      <y>780</y>
+      <w>30</w>
+      <h>60</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;40.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>470</x>
+      <y>200</y>
+      <w>370</w>
+      <h>200</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-</panel_attributes>
+    <additional_attributes>350.0;10.0;350.0;60.0;10.0;60.0;10.0;180.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>770</x>
+      <y>200</y>
+      <w>90</w>
+      <h>200</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-</panel_attributes>
+    <additional_attributes>70.0;10.0;70.0;90.0;10.0;90.0;10.0;180.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>850</x>
+      <y>200</y>
+      <w>160</w>
+      <h>190</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;60.0;140.0;60.0;140.0;170.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>890</x>
+      <y>200</y>
+      <w>380</w>
+      <h>190</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;50.0;360.0;50.0;360.0;170.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1040</x>
+      <y>200</y>
+      <w>530</w>
+      <h>160</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;30.0;510.0;30.0;510.0;140.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1110</x>
+      <y>160</y>
+      <w>1000</w>
+      <h>200</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;980.0;10.0;980.0;180.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1110</x>
+      <y>190</y>
+      <w>730</w>
+      <h>170</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;710.0;10.0;710.0;150.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1110</x>
+      <y>130</y>
+      <w>1230</w>
+      <h>230</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;1210.0;10.0;1210.0;210.0</additional_attributes>
+  </element>
+</diagram>
